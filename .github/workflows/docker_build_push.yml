@@ -27,7 +27,7 @@ jobs:
   # Run code tests before building the image, to ensure it is good to go
   build:
     name: Run code tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
         python-version: ['3.8.18'] # Using a list so it's extensible for future use
