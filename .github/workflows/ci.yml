@@ -27,3 +27,9 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -v
+
+          - name: Deploy to Render
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
